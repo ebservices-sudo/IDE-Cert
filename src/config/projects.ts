@@ -187,6 +187,13 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * false: /projects and the project pages show an "under construction" page and the home
+ * page leaves the projects out. Set to true to bring the full projects pages back (they
+ * are kept as they are; the last full version is also on the projects-full branch).
+ */
+export const PROJECTS_LIVE = false;
+
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 export const STATUS: Record<Project["status"], L10n> = {

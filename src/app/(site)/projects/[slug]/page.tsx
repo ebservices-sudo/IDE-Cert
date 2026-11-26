@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ExternalLink, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { getProject, projects, STATUS } from "@/config/projects";
+import { getProject, PROJECTS_LIVE, projects, STATUS } from "@/config/projects";
+import { UnderConstruction } from "@/components/projects/UnderConstruction";
 import { site } from "@/config/site";
 import { coverPhoto, projectDrawings, projectPhotos } from "@/lib/projectPhotos";
 import { ButtonLink } from "@/components/ui/Button";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
     title: p.name,
     description: p.tagline.en,
     alternates: { canonical: `/projects/${p.slug}` },
+    robots: PROJECTS_LIVE ? undefined : { index: false, follow: true },
     openGraph: cover ? { images: [{ url: cover.src, width: cover.w, height: cover.h }] } : undefined,
   };
 }
@@ -49,6 +51,7 @@ function Words({ text }: { text: string }) {
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const p = getProject((await params).slug);
   if (!p) notFound();
+  if (!PROJECTS_LIVE) return <UnderConstruction />;
   const photos = projectPhotos(p.slug);
   const drawings = projectDrawings(p.slug);
   const others = projects.filter((o) => o.slug !== p.slug);

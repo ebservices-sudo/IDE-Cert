@@ -2,7 +2,8 @@ import { Fragment } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
-import { projects, STATUS } from "@/config/projects";
+import { PROJECTS_LIVE, projects, STATUS } from "@/config/projects";
+import { UnderConstruction } from "@/components/projects/UnderConstruction";
 import { site } from "@/config/site";
 import { allPhotos, coverPhoto, projectPhotos } from "@/lib/projectPhotos";
 import { ButtonLink } from "@/components/ui/Button";
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description: "Zip lines designed and engineered by IDE Cert in Albania and Kosovo: Përmet, Deçan, Dardhë and Theth, to EN 15567.",
   alternates: { canonical: "/projects" },
+  robots: PROJECTS_LIVE ? undefined : { index: false, follow: true },
 };
 
 const totalKm = projects.reduce((s, p) => s + p.lengthM * p.lines, 0) / 1000;
@@ -39,6 +41,7 @@ function Words({ text }: { text: string }) {
 }
 
 export default function ProjectsPage() {
+  if (!PROJECTS_LIVE) return <UnderConstruction />;
   const slides = projects.map((p) => ({ name: p.name, photo: coverPhoto(p.slug) }));
   const hasPhotos = slides.some((s) => s.photo);
 

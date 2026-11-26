@@ -116,3 +116,33 @@
 /* technical drawings */
 .pr-tile.pr-tile-d { border: 1px solid var(--color-line, #e4e4e1); background: #fff; }
 .pr-tile.pr-tile-d .pr-ph { background-color: #fff; }
+
+/* under construction */
+.pr-uc { position: relative; overflow: hidden; min-height: calc(100svh - 64px); display: flex; align-items: center; background: radial-gradient(110% 80% at 80% 20%, #23242a, #141414 65%); color: #f2efea; }
+@media (min-width: 1024px) { .pr-uc { min-height: calc(100svh - 72px); } }
+.pr-uc-bg { position: absolute; inset: -40px; background: center / cover no-repeat; filter: blur(26px) saturate(0.8); opacity: 0.16; transform: scale(1.1); animation: pr-uc-drift 24s ease-in-out infinite alternate; }
+@keyframes pr-uc-drift { to { transform: scale(1.22) translate3d(-2%, -1%, 0); } }
+.pr-uc-grid { position: absolute; inset: 0; background: linear-gradient(rgba(242, 239, 234, 0.045) 1px, transparent 1px) 0 0 / 56px 56px, linear-gradient(90deg, rgba(242, 239, 234, 0.045) 1px, transparent 1px) 0 0 / 56px 56px; -webkit-mask-image: radial-gradient(90% 80% at 60% 45%, #000 30%, transparent 85%); mask-image: radial-gradient(90% 80% at 60% 45%, #000 30%, transparent 85%); }
+.pr-uc-bar { position: relative; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(242, 239, 234, 0.08); border: 1px solid rgba(242, 239, 234, 0.14); }
+.pr-uc-bar i { position: absolute; inset: 0; width: 72%; border-radius: inherit; background: repeating-linear-gradient(-45deg, #e5484d 0 12px, #ce2c31 12px 24px); background-size: 34px 34px; animation: pr-uc-stripes 1.2s linear infinite, pr-uc-grow 2.2s cubic-bezier(0.22, 0.8, 0.24, 1) both; transform-origin: 0 50%; }
+@keyframes pr-uc-stripes { to { background-position: 34px 0; } }
+@keyframes pr-uc-grow { from { transform: scaleX(0); } }
+.pr-uc-art { width: 100%; height: auto; overflow: visible; }
+.pr-uc-ridge-fill { fill: rgba(242, 239, 234, 0.035); }
+.pr-uc-ridge { fill: none; stroke: rgba(242, 239, 234, 0.14); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pr-uc-ground-fill { fill: #161618; }
+.pr-uc-ground { fill: none; stroke: rgba(242, 239, 234, 0.4); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pr-uc-st path { fill: none; stroke: rgba(242, 239, 234, 0.9); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pr-uc-cable-dim { fill: none; stroke: rgba(242, 239, 234, 0.22); stroke-width: 1.5; stroke-dasharray: 5 8; vector-effect: non-scaling-stroke; }
+.pr-uc-cable { fill: none; stroke: #e5484d; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(229, 72, 77, 0.5)); stroke-dasharray: 1 1; animation: pr-uc-draw 2s 0.3s cubic-bezier(0.22, 0.8, 0.24, 1) both; }
+@keyframes pr-uc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pr-uc-rider path, .pr-uc-rider circle { fill: none; stroke: #f2efea; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.pr-uc-rider circle { fill: #141414; }
+.pr-uc-rider .pr-uc-trolley { fill: #e5484d; stroke: none; }
+.pr-uc-rider { animation: pr-fade 0.6s 2s both; }
+.pr-uc-dim path { fill: none; stroke: rgba(242, 239, 234, 0.45); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pr-uc-dim text { fill: rgba(242, 239, 234, 0.8); font: 600 15px var(--pr-mono); letter-spacing: 0.12em; }
+@media (prefers-reduced-motion: reduce) {
+  .pr-uc-bg, .pr-uc-bar i, .pr-uc-cable { animation: none; }
+  .pr-uc-rider { display: none; }
+}
