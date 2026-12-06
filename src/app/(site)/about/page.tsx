@@ -187,6 +187,7 @@ export default function AboutPage() {
                 [<T key="a" sq="Adresa" en="Address" />, `${site.address.street}, ${site.address.locality}, ${site.address.postalCode} ${site.address.city}, Kosovo`],
                 [<T key="p" sq="Telefoni" en="Phone" />, site.phones.map((p) => p.display).join(" · ")],
                 ["Email", site.email],
+                [<T key="oe" sq="Email i pronarit" en="Owner's email" />, site.ownerEmail],
               ].map(([k, v], i) => (
                 <div key={i} className="grid grid-cols-3 gap-4 py-3">
                   <dt className="text-muted">{k}</dt>

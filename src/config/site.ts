@@ -4,14 +4,16 @@ export const site = {
   name: "IDE Cert",
   legalName: "IDE Cert SH.P.K.",
   disciplines: ["Inspection", "Design", "Engineering", "Certification"],
-  url: "https://ide-cert.com",
+  url: "https://idecert.com",
   owner: "Dr. sc. Shpetim Lajqi",
   phones: [
     { display: "+383 44 259 771", href: "tel:+38344259771" },
     { display: "+383 49 720 630", href: "tel:+38349720630" },
   ],
-  // TODO: switch to info@ide-cert.com once the domain and Email Routing are live.
-  email: "idecert.shpk@gmail.com",
+  /** Main address for questions about products, orders and services. */
+  email: "sales@idecert.com",
+  /** Direct address for people who want to reach the owner personally. */
+  ownerEmail: "shpetim.lajqi@idecert.com",
   address: {
     street: "Odhise Paskali, Lagja Qendresa",
     locality: "Çagllavicë",

@@ -50,10 +50,26 @@ export default function ContactPage() {
           </div>
           <div>
             <h2 className="kicker text-muted">Email</h2>
-            <a href={`mailto:${site.email}`} className="mt-3 inline-flex items-center gap-2.5 break-all text-lg font-semibold hover:text-brand-strong">
-              <Mail aria-hidden className="size-4 shrink-0 text-brand-strong" />
-              {site.email}
-            </a>
+            <ul className="mt-3 space-y-4">
+              <li>
+                <p className="text-sm text-muted">
+                  <T sq="Pyetje për produkte, porosi dhe shërbime" en="Questions about products, orders and services" />
+                </p>
+                <a href={`mailto:${site.email}`} className="mt-1 inline-flex items-center gap-2.5 break-all text-lg font-semibold hover:text-brand-strong">
+                  <Mail aria-hidden className="size-4 shrink-0 text-brand-strong" />
+                  {site.email}
+                </a>
+              </li>
+              <li>
+                <p className="text-sm text-muted">
+                  <T sq="Kontakt personal me Shpetim Lajqin" en="Contact Shpetim Lajqi personally" />
+                </p>
+                <a href={`mailto:${site.ownerEmail}`} className="mt-1 inline-flex items-center gap-2.5 break-all text-lg font-semibold hover:text-brand-strong">
+                  <Mail aria-hidden className="size-4 shrink-0 text-brand-strong" />
+                  {site.ownerEmail}
+                </a>
+              </li>
+            </ul>
           </div>
           <div>
             <h2 className="kicker text-muted">

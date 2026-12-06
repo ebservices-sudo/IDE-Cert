@@ -17,7 +17,10 @@ export function ContactBand() {
       icon: Mail,
       key: "email",
       label: "Email",
-      lines: [{ text: site.email, href: `mailto:${site.email}` }],
+      lines: [
+        { text: site.email, href: `mailto:${site.email}` },
+        { text: site.ownerEmail, href: `mailto:${site.ownerEmail}` },
+      ],
     },
     {
       icon: MapPin,
